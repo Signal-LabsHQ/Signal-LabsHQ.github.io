@@ -81,6 +81,15 @@
 
   function trackClick(event) {
     if (preference !== 'accepted' || event.defaultPrevented) return;
+    const article = event.target.closest('a[data-publication][data-article][data-cta-location]');
+    if (article) {
+      window.gtag('event', 'editorial_click', {
+        publication: article.dataset.publication,
+        article_name: article.dataset.article,
+        cta_location: article.dataset.ctaLocation
+      });
+      return;
+    }
     const link = event.target.closest('a[data-product][data-tier]');
     if (!link) return;
     window.gtag('event', 'connect_iq_click', {
